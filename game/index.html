@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Bell of Saltmarsh — Point &amp; Click Mystery</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="viewport" class="viewport">
+    <div id="stage-frame" class="stage-frame">
+      <canvas id="game-canvas" width="1280" height="800" tabindex="0" aria-label="The Bell of Saltmarsh point and click adventure game"></canvas>
+      <div id="title-overlay" class="title-overlay" role="dialog" aria-modal="true" aria-labelledby="game-title">
+        <div class="title-card">
+          <p class="title-kicker">Oakhaven Saltmarsh · King-Tide Eve</p>
+          <h1 id="game-title">The Bell of Saltmarsh</h1>
+          <p class="title-blurb">
+            The harbor's bronze Tide-Bell has gone silent in the gale, stranding the evening ferry in the mist.
+            As acoustic cartographer Maren Voss, read the marsh's clues, earn the trust of those who remember every word,
+            and awaken the bell before high water.
+          </p>
+          <div class="title-controls">
+            <span><strong>Left-Click</strong> Walk, inspect &amp; use</span>
+            <span><strong>Right-Click</strong> Quick look</span>
+            <span><strong>Tab</strong> Reveal hotspots</span>
+            <span><strong>J</strong> Field Journal</span>
+          </div>
+          <button id="start-button" class="start-button" type="button">Step onto the Pier</button>
+        </div>
+      </div>
+      <div id="dialogue-live" class="sr-only" aria-live="polite"></div>
+    </div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
