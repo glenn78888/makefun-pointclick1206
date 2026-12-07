@@ -1,0 +1,6 @@
+[
+  { "name": "1-pier.jpg", "query": "?shot=cover" },
+  { "name": "2-belfry.jpg", "query": "?shot=belfry" },
+  { "name": "3-charthouse.jpg", "query": "?shot=archive" },
+  { "name": "4-beacon.jpg", "query": "?shot=beacon" }
+]
