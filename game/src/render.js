@@ -216,28 +216,34 @@ function drawSceneAtmosphere(ctx, state) {
       ctx.restore();
 
       // Distant evening ferry silhouette & double-blinking warm amber bow-lamp across the marsh!
-      const fx = 632 - Math.sin(t * 0.25) * 14;
-      const fy = 338;
+      const fx = 642 - Math.sin(t * 0.25) * 10;
+      const fy = 352;
       ctx.save();
-      ctx.fillStyle = 'rgba(20, 25, 36, 0.88)';
+      ctx.fillStyle = 'rgba(18, 24, 36, 0.92)';
       ctx.beginPath();
-      ctx.moveTo(fx - 38, fy + 6);
-      ctx.lineTo(fx + 36, fy + 6);
-      ctx.lineTo(fx + 28, fy + 16);
-      ctx.lineTo(fx - 30, fy + 16);
+      ctx.moveTo(fx - 44, fy + 6);
+      ctx.lineTo(fx + 42, fy + 6);
+      ctx.lineTo(fx + 32, fy + 18);
+      ctx.lineTo(fx - 34, fy + 18);
       ctx.closePath();
       ctx.fill();
-      ctx.fillRect(fx - 14, fy - 8, 22, 14);
-      ctx.fillRect(fx + 2, fy - 18, 5, 12);
-      const blink = 0.72 + 0.28 * Math.sin(t * 3.8);
-      const bowGlow = ctx.createRadialGradient(fx - 26, fy + 2, 2, fx - 26, fy + 2, 34);
-      bowGlow.addColorStop(0, `rgba(255, 238, 168, ${(0.95 * blink).toFixed(3)})`);
-      bowGlow.addColorStop(0.45, `rgba(255, 185, 76, ${(0.45 * blink).toFixed(3)})`);
-      bowGlow.addColorStop(1, 'rgba(255, 185, 76, 0)');
+      ctx.fillRect(fx - 16, fy - 10, 26, 16);
+      ctx.fillRect(fx + 4, fy - 22, 6, 14);
+      const blink = 0.78 + 0.22 * Math.sin(t * 3.8);
+      // Warm amber bow-lamp + rippling reflection in the dark marsh water
+      const bowGlow = ctx.createRadialGradient(fx - 30, fy + 2, 2, fx - 30, fy + 2, 42);
+      bowGlow.addColorStop(0, `rgba(255, 244, 184, ${(0.98 * blink).toFixed(3)})`);
+      bowGlow.addColorStop(0.42, `rgba(255, 188, 78, ${(0.52 * blink).toFixed(3)})`);
+      bowGlow.addColorStop(1, 'rgba(255, 188, 78, 0)');
       ctx.fillStyle = bowGlow;
       ctx.beginPath();
-      ctx.arc(fx - 26, fy + 2, 34, 0, Math.PI * 2);
+      ctx.arc(fx - 30, fy + 2, 42, 0, Math.PI * 2);
       ctx.fill();
+
+      ctx.fillStyle = `rgba(255, 206, 108, ${(0.45 * blink).toFixed(3)})`;
+      ctx.fillRect(fx - 34, fy + 21, 10, 3);
+      ctx.fillRect(fx - 31, fy + 28, 7, 2);
+      ctx.fillRect(fx - 33, fy + 34, 5, 2);
       ctx.restore();
     }
   } else if (state.sceneId === 'belfry') {
@@ -264,17 +270,17 @@ function drawSceneAtmosphere(ctx, state) {
     // Visual Notch IV brass calibration badge on the Counterweight Pendulum once calibrated
     if (m.pendulum_set_iv) {
       ctx.save();
-      roundRectPath(ctx, 118, 224, 46, 26, 5);
-      ctx.fillStyle = 'rgba(24, 28, 36, 0.88)';
+      roundRectPath(ctx, 110, 286, 62, 26, 5);
+      ctx.fillStyle = 'rgba(20, 24, 34, 0.92)';
       ctx.fill();
       ctx.strokeStyle = '#f2c973';
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
       ctx.fillStyle = '#ffe59c';
-      ctx.font = 'bold 14px Georgia, serif';
+      ctx.font = 'bold 13px Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('IV', 141, 238);
+      ctx.fillText('Notch IV', 141, 299);
       ctx.restore();
     }
 
@@ -551,11 +557,12 @@ function drawTopSceneRibbon(ctx, state) {
   ctx.textBaseline = 'middle';
   ctx.fillText(scene.name, 28, 30);
 
-  // Right objective / victory pill
+  // Right objective / victory pill (+ Replay button once mystery is solved)
   const goal = getCurrentObjective(state);
   ctx.font = '600 12.5px system-ui, -apple-system, "Segoe UI", sans-serif';
+  const replayPad = state.memories.beacon_lit ? 92 : 0;
   const goalW = Math.min(470, Math.ceil(ctx.measureText(goal).width) + 34);
-  const rx = STAGE_WIDTH - goalW - 16;
+  const rx = STAGE_WIDTH - goalW - 16 - replayPad;
   roundRectPath(ctx, rx, 12, goalW, 36, 5);
   ctx.fillStyle = state.memories.beacon_lit ? 'rgba(66, 48, 16, 0.88)' : 'rgba(15, 20, 30, 0.80)';
   ctx.fill();
@@ -566,6 +573,19 @@ function drawTopSceneRibbon(ctx, state) {
   ctx.fillStyle = state.memories.beacon_lit ? '#fff2c4' : '#e4d7be';
   ctx.textAlign = 'center';
   ctx.fillText(goal, rx + goalW / 2, 30);
+
+  if (state.memories.beacon_lit) {
+    const bx = STAGE_WIDTH - 96;
+    roundRectPath(ctx, bx, 12, 80, 36, 5);
+    ctx.fillStyle = state.pointer.hoveredButton === 'replay' ? 'rgba(128, 92, 32, 0.94)' : 'rgba(24, 30, 42, 0.88)';
+    ctx.fill();
+    ctx.strokeStyle = '#f6d482';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#fff3cf';
+    ctx.font = '700 12.5px system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.fillText('Replay', bx + 40, 30);
+  }
   ctx.restore();
 }
 
@@ -720,14 +740,14 @@ function drawInventoryStrip(ctx, state, assets) {
         ctx.drawImage(icon, slot.x + 6, slot.y + 5, 52, 52);
       }
       ctx.fillStyle = isSelected ? '#fff6dc' : '#f0e4cc';
-      ctx.font = '700 13.5px Georgia, serif';
+      ctx.font = '700 14px Georgia, serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(item.name, slot.x + 61, slot.y + 24);
+      ctx.fillText(item.name, slot.x + 64, slot.y + 23);
 
       ctx.fillStyle = isSelected ? '#f7d27e' : '#9ca7b8';
-      ctx.font = '600 11px system-ui, -apple-system, "Segoe UI", sans-serif';
-      ctx.fillText(isSelected ? 'Selected · Click target' : `Slot ${slot.index + 1} · Use`, slot.x + 61, slot.y + 43);
+      ctx.font = '600 11.5px system-ui, -apple-system, "Segoe UI", sans-serif';
+      ctx.fillText(isSelected ? 'Active · Click scene' : `Slot ${slot.index + 1} · Use`, slot.x + 64, slot.y + 43);
     } else {
       ctx.fillStyle = 'rgba(130, 142, 160, 0.25)';
       ctx.font = '500 11px system-ui, -apple-system, "Segoe UI", sans-serif';

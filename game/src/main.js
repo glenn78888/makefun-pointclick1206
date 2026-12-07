@@ -55,11 +55,18 @@ async function bootstrap() {
     canvas.focus();
   }
 
+  function resetGame() {
+    const fresh = createGameState();
+    Object.assign(state, fresh);
+    state.started = true;
+    audio.setAmbientScene(state.sceneId);
+  }
+
   if (startButton) {
     startButton.addEventListener('click', startGame);
   }
 
-  attachInputHandlers(canvas, state, audio, startGame);
+  attachInputHandlers(canvas, state, audio, startGame, resetGame);
 
   if (shotName && applyShotScenario(state, shotName)) {
     if (titleOverlay) titleOverlay.classList.add('hidden');

@@ -16,6 +16,14 @@ function toStageCoords(canvas, clientX, clientY) {
   };
 }
 
+function findTopReplayButton(state, x, y) {
+  if (!state.memories.beacon_lit) return null;
+  if (x >= STAGE_WIDTH - 96 && x <= STAGE_WIDTH - 16 && y >= 12 && y <= 48) {
+    return 'replay';
+  }
+  return null;
+}
+
 /** Updates hovered hotspot, inventory slot, dialogue choice, and toolbar button state. */
 function updateHoverTargets(state) {
   const { x, y } = state.pointer;
@@ -28,13 +36,15 @@ function updateHoverTargets(state) {
   }
   state.pointer.hoveredChoice = findDialogueChoiceAt(state, x, y);
   state.pointer.hoveredSlot = findInventorySlotAt(x, y);
-  state.pointer.hoveredButton = findToolbarButtonAt(x, y);
+  state.pointer.hoveredButton = findTopReplayButton(state, x, y) ?? findToolbarButtonAt(x, y);
   state.pointer.hoveredHotspot =
-    state.pointer.hoveredChoice === -1 && y < SCENE_HEIGHT ? findHotspotAt(state.sceneId, x, y) : null;
+    state.pointer.hoveredChoice === -1 && !state.pointer.hoveredButton && y < SCENE_HEIGHT
+      ? findHotspotAt(state.sceneId, x, y)
+      : null;
 }
 
 /** Attaches mouse and keyboard listeners for snappy, classic point-and-click feel. */
-export function attachInputHandlers(canvas, state, audio, startGame) {
+export function attachInputHandlers(canvas, state, audio, startGame, resetGame) {
   canvas.addEventListener('pointermove', (event) => {
     const pos = toStageCoords(canvas, event.clientX, event.clientY);
     state.pointer.x = pos.x;
@@ -108,8 +118,13 @@ export function attachInputHandlers(canvas, state, audio, startGame) {
       return;
     }
 
-    // 1. Check toolbar utility buttons
+    // 1. Check toolbar utility buttons (and Replay button after victory)
     if (state.pointer.hoveredButton) {
+      if (state.pointer.hoveredButton === 'replay' && resetGame) {
+        audio.playUiClick();
+        resetGame();
+        return;
+      }
       handleToolbarClick(state, state.pointer.hoveredButton, audio);
       return;
     }

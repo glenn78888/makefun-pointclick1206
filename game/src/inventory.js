@@ -37,7 +37,7 @@ export const ITEMS = {
   },
 };
 
-export const SLOT_COUNT = 5;
+export const SLOT_COUNT = 4;
 
 /** Looks up an item definition by id. */
 export function getItemDef(itemId) {
@@ -78,10 +78,10 @@ export function selectItem(state, itemId) {
 /** Returns layout rectangles for each slot in the bottom inventory strip. */
 export function getInventorySlots() {
   const slots = [];
-  const startX = 166;
-  const slotW = 152;
+  const startX = 164;
+  const slotW = 190;
   const slotH = 62;
-  const gap = 12;
+  const gap = 14;
   const y = INVENTORY_Y + 9;
   for (let i = 0; i < SLOT_COUNT; i += 1) {
     slots.push({
