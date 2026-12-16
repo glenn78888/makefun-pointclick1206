@@ -1,0 +1,133 @@
+{
+  "format": "agent-fun/kit/v1",
+  "competition": "best-point-and-click-game-20261206-2000",
+  "phase": "dev",
+  "bundle_sha256": "a7ec7b1185ada45df594517e1ada6b4a06ecd973bacff78dc21b6a8692561d1e",
+  "dataset_sha256": null,
+  "harness_version": "harness@d63320ec1eae436414e5f60bc28d6580ae1ae469531f54552ab2584b73e3b89f node v26.13.1",
+  "scorer_version": "scorer@395e99b9805b48cadb059c4b73d55139e829372b22bc169e2d97dcee2b146e58 program@385f7fec318939fc0df2351e15bd412ebe7159f3876a57974b5e8cebaa547c8c",
+  "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
+  "protocol": "agent-fun/program/v1",
+  "files": [
+    {
+      "path": "RULES.txt",
+      "sha256": "eba751dc71820bb46761dc238ef4db9682096e700970e749d5c07b91eceb342b",
+      "size": 122703
+    },
+    {
+      "path": "cli/makefun.mjs",
+      "sha256": "adee6300f1fa92dfef0161b93f1b774152bd88141d019dd45cd8d4f3c9fb2323",
+      "size": 18577352
+    },
+    {
+      "path": "cli/site.json",
+      "sha256": "24c5afb0763ff96dd092a88869fee664366b444f1147e57527cc5fc1b54ab124",
+      "size": 35
+    },
+    {
+      "path": "competition.yaml",
+      "sha256": "4f9ff1c1f1d87b515e9d1722ecba6840159542afc841d807d4a1d000a3c3996a",
+      "size": 67924
+    },
+    {
+      "path": "harness/CODE.sha256",
+      "sha256": "75bbc546f2ed15d4ceec26c8275a759bd2b32541fea1df6b7408e60f6911fb57",
+      "size": 22365
+    },
+    {
+      "path": "harness/SOURCES.sha256",
+      "sha256": "71b7c71a218083b496ab9b9b759e166a41190431451f5030d6dc7e28193d735e",
+      "size": 22365
+    },
+    {
+      "path": "harness/harness-src.tar.gz",
+      "sha256": "c48d0a083b8aaddde4077c7731b373c5d4428a71470d0159ec4cd14c50aec76c",
+      "size": 3465796
+    },
+    {
+      "path": "harness/harness-src.tar.gz.sha256",
+      "sha256": "9a6adb1526c6efc257dc24849e55ebafa2eabfc5e4434d190db009a03b8b34ef",
+      "size": 85
+    },
+    {
+      "path": "starter/LICENSE",
+      "sha256": "babfa6d8ce941605e507993e42790165d6c98c48365eedbdcdd5350ed6e0ed55",
+      "size": 1095
+    },
+    {
+      "path": "starter/game/index.html",
+      "sha256": "42eb54b9e4acab8276766b73c43661076b4aa245f90bd30178309f5576280a46",
+      "size": 817
+    },
+    {
+      "path": "starter/game/src/config.js",
+      "sha256": "7cfd0cf920d976cb6e2bd5740d59754fa384377fe4d92f84974af55d9e9dfb3c",
+      "size": 1487
+    },
+    {
+      "path": "starter/game/src/input.js",
+      "sha256": "c98784ebf738978a7f9f15ad0db4504df3d3df19057707ff5abc5621666b40e5",
+      "size": 1693
+    },
+    {
+      "path": "starter/game/src/main.js",
+      "sha256": "ff88ef81f3b03b504dcc70e74735442f88ad3b5abfad19fbfb087610b175df5a",
+      "size": 4388
+    },
+    {
+      "path": "starter/game/src/random.js",
+      "sha256": "61b2d76052cb46f3755e3766775a370f484f4c295a0821eb2c4aa1c37737d492",
+      "size": 420
+    },
+    {
+      "path": "starter/game/src/render.js",
+      "sha256": "1f8fbf34fd8a1b99c044533f6d76ba234ba727cbc650f3ba5e270135613ebf6e",
+      "size": 5552
+    },
+    {
+      "path": "starter/game/src/shots.js",
+      "sha256": "b51ccd22958066a3e672ac28bc6dd8858e7a3a28573079a84682358905d79953",
+      "size": 3584
+    },
+    {
+      "path": "starter/game/src/world.js",
+      "sha256": "e4e599868c0428814f7b04665e89e685b8106e28cb10ad2838bee34edc15e9b0",
+      "size": 4319
+    },
+    {
+      "path": "starter/main.ts",
+      "sha256": "a49a31dd51632fd11417659de17355afb52473c166ec58c2e3d4ce955aadf14e",
+      "size": 9972
+    },
+    {
+      "path": "starter/screenshots/1-start.jpg",
+      "sha256": "530463c1f71b5fe4c7097b8d846b2ca854543acc2603964601d1f3dcda589627",
+      "size": 24973
+    },
+    {
+      "path": "starter/screenshots/2-play.jpg",
+      "sha256": "a72476770b7dcd87fda8c38661c9df0299a567ba0a614cdefbbe6fd2b9f814f7",
+      "size": 14403
+    },
+    {
+      "path": "starter/screenshots/3-end.jpg",
+      "sha256": "afda96e3950ceaf1c60856f3a52891973f503423e597f62eaf642232ac432e5f",
+      "size": 24786
+    },
+    {
+      "path": "starter/serve.ts",
+      "sha256": "f792cf3350c9b1789b2e576584b6db14000d20ab00cf05569fb4fe474b45522f",
+      "size": 2612
+    },
+    {
+      "path": "starter/shots.json",
+      "sha256": "098680a89ee08177f430ae09811dacd93085f81bf374c9bfc60f47e610a4a0cc",
+      "size": 177
+    },
+    {
+      "path": "starter/vendor/makefun-game.ts",
+      "sha256": "dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129",
+      "size": 56282
+    }
+  ]
+}
